@@ -17,7 +17,7 @@
         "ai_gen_block_9eb887a_qBPbUK": {
           "type": "ai_gen_block_9eb887a",
           "settings": {
-            "message": "Don't Miss Out - Sale Ends Soon",
+            "message": "Upto 51 - Sale Ends Soon",
             "button_label": "Shop now",
             "button_link": "https://v6autoparts.com/collections/all",
             "desktop_width_percent": 100,
@@ -41,6 +41,7 @@
       "block_order": [
         "ai_gen_block_9eb887a_qBPbUK"
       ],
+      "disabled": true,
       "settings": {}
     },
     "1788505006da1b9e33": {
