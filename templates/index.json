@@ -15,6 +15,25 @@
         "slide_8PERhm": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/2_1.png",
+            "image_overlay_opacity": 0,
+            "image_focal_y": 15,
+            "heading": "Upto <strong>51%</strong> Off",
+            "heading_size": "h0",
+            "subheading": "On Entire Stock",
+            "button_label": "Shop Now",
+            "link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-left",
+            "text_alignment": "left",
+            "text_alignment_mobile": "left",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_VEy6kM": {
+          "type": "slide",
+          "settings": {
             "image": "shopify://shop_images/9df0f742da1217b42a3c7d5ba3a18103c5d0ee1d_1.webp",
             "image_overlay_opacity": 0,
             "image_focal_y": 15,
@@ -33,7 +52,8 @@
         }
       },
       "block_order": [
-        "slide_8PERhm"
+        "slide_8PERhm",
+        "slide_VEy6kM"
       ],
       "custom_css": [
         ".slideshow__controls.slideshow__controls--top {display: none !important;}",
