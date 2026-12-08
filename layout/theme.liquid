@@ -401,6 +401,35 @@
         }
       </style>
     {%- endif -%}
+
+    {%- comment -%} Essential Countdown Timer app bar: give the title, timer and button room to breathe {%- endcomment -%}
+    <style>
+      .essential_countdown_annoucement_bar_wrapper {
+        column-gap: 40px !important;
+        row-gap: 8px !important;
+        padding: 12px 20px !important;
+      }
+      .essential_countdown_annoucement_bar_wrapper [class*='countdown_annoucement_bar_title_'] {
+        margin-bottom: 4px !important;
+        letter-spacing: 0.02em;
+      }
+      .essential_countdown_annoucement_bar_wrapper .essential_countdown_timer {
+        column-gap: 8px !important;
+        row-gap: 4px !important;
+      }
+      .essential_countdown_annoucement_bar_wrapper [class*='countdown_legend_'] {
+        letter-spacing: 0.03em;
+      }
+      @media screen and (max-width: 749px) {
+        .essential_countdown_annoucement_bar_wrapper {
+          column-gap: 20px !important;
+          padding: 10px 12px !important;
+        }
+        .essential_countdown_annoucement_bar_wrapper .essential_countdown_timer {
+          column-gap: 5px !important;
+        }
+      }
+    </style>
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
