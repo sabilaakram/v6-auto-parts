@@ -125,6 +125,37 @@
       "name": "Vehicle parts finder",
       "settings": {}
     },
+    "blocks_FEQgwg": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_7e1c4d9_mXgfKE": {
+          "type": "ai_gen_block_7e1c4d9",
+          "settings": {
+            "background_color": "#ffffff",
+            "container_width_percent": 100,
+            "content_max_width": 1600,
+            "section_padding_top": 0,
+            "section_padding_bottom": 0,
+            "section_padding_top_mobile": 0,
+            "section_padding_bottom_mobile": 0,
+            "image": "shopify://shop_images/Website_Cover.png",
+            "image_alt": "",
+            "link": "",
+            "image_fit": "cover",
+            "height_desktop": 420,
+            "height_mobile": 220,
+            "image_radius": 0,
+            "image_radius_mobile": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_7e1c4d9_mXgfKE"
+      ],
+      "name": "Image banner (simple)",
+      "settings": {}
+    },
     "1788344374aa9fe7c0": {
       "type": "_blocks",
       "blocks": {
@@ -925,6 +956,7 @@
             "autoplay_speed": 5,
             "review_line_clamp": 5,
             "show_headline": true,
+            "rating_number_mode": "auto",
             "show_review_count": true,
             "show_google_logo": true,
             "show_review_time": true,
@@ -1113,6 +1145,7 @@
     "slideshow_7HwpLb",
     "1788342816778cbeb6",
     "vehicle_finder_home",
+    "blocks_FEQgwg",
     "1788344374aa9fe7c0",
     "manufacturer_logos",
     "1788343453c1cb3136",
