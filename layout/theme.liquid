@@ -409,9 +409,15 @@
         row-gap: 8px !important;
         padding: 12px 20px !important;
       }
+      /* Title inherited Bebas Neue with a faux-bold 700 (Bebas has no bold), which squashed the letters */
       .essential_countdown_annoucement_bar_wrapper [class*='countdown_annoucement_bar_title_'] {
         margin-bottom: 4px !important;
-        letter-spacing: 0.02em;
+        font-family: var(--font-body-family) !important;
+        font-weight: 800 !important;
+        font-size: 20px !important;
+        line-height: 1.15 !important;
+        letter-spacing: 0.04em !important;
+        text-transform: uppercase !important;
       }
       .essential_countdown_annoucement_bar_wrapper .essential_countdown_timer {
         column-gap: 8px !important;
@@ -424,6 +430,9 @@
         .essential_countdown_annoucement_bar_wrapper {
           column-gap: 20px !important;
           padding: 10px 12px !important;
+        }
+        .essential_countdown_annoucement_bar_wrapper [class*='countdown_annoucement_bar_title_'] {
+          font-size: 16px !important;
         }
         .essential_countdown_annoucement_bar_wrapper .essential_countdown_timer {
           column-gap: 5px !important;
