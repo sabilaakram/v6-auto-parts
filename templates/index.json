@@ -49,7 +49,9 @@
             "box_align": "middle-left",
             "text_alignment": "left",
             "text_alignment_mobile": "left",
-            "color_scheme": "scheme-1"
+            "color_scheme": "scheme-1",
+            "sale_style": false,
+            "sale_badge": "Limited Time Offer"
           }
         }
       },
@@ -153,7 +155,7 @@
         "ai_gen_block_7e1c4d9_mXgfKE": {
           "type": "ai_gen_block_7e1c4d9",
           "settings": {
-            "background_color": "#FFFFFF",
+            "background_color": "#ffffff",
             "container_width_percent": 100,
             "content_max_width": 1800,
             "section_padding_top": 0,
@@ -164,11 +166,11 @@
             "image_alt": "",
             "link": "",
             "image_fit": "contain",
+            "full_width_natural": true,
             "height_desktop": 400,
             "height_mobile": 120,
             "image_radius": 0,
-            "image_radius_mobile": 0,
-            "full_width_natural": true
+            "image_radius_mobile": 0
           },
           "blocks": {}
         }
@@ -786,6 +788,7 @@
             "image_alt": "",
             "link": "shopify://collections",
             "image_fit": "cover",
+            "full_width_natural": false,
             "height_desktop": 400,
             "height_mobile": 120,
             "image_radius": 0,
@@ -887,6 +890,7 @@
       "block_order": [
         "ai_gen_block_21de7f3_PyCHiy"
       ],
+      "disabled": true,
       "custom_css": [
         ".ai-promo-banner__container-acgvjevh6bwz6dw93zaigenblock21de7f3pychiy {max-width: 90%;}"
       ],
