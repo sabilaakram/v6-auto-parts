@@ -131,9 +131,9 @@
         "ai_gen_block_7e1c4d9_mXgfKE": {
           "type": "ai_gen_block_7e1c4d9",
           "settings": {
-            "background_color": "#ffffff",
+            "background_color": "#FFFFFF",
             "container_width_percent": 100,
-            "content_max_width": 1600,
+            "content_max_width": 1800,
             "section_padding_top": 0,
             "section_padding_bottom": 0,
             "section_padding_top_mobile": 0,
@@ -141,9 +141,9 @@
             "image": "shopify://shop_images/Website_Cover.png",
             "image_alt": "",
             "link": "",
-            "image_fit": "cover",
-            "height_desktop": 420,
-            "height_mobile": 220,
+            "image_fit": "contain",
+            "height_desktop": 400,
+            "height_mobile": 120,
             "image_radius": 0,
             "image_radius_mobile": 0
           },
