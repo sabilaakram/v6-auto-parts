@@ -9,6 +9,43 @@
  */
 {
   "sections": {
+    "vehicle_finder_product": {
+      "type": "_blocks",
+      "blocks": {
+        "vehicle_finder_product_block": {
+          "type": "vehicle_finder",
+          "settings": {
+            "heading": "Find More Parts For Your Vehicle",
+            "reg_tab_label": "Vehicle Reg",
+            "search_tab_label": "Search by Parts",
+            "reg_field_label": "Find vehicle by Reg:",
+            "reg_placeholder": "YY26 ABC",
+            "reg_button_label": "Find Parts",
+            "reg_note": "Enter your number plate to see parts matched to your vehicle's make, year, engine and fuel.",
+            "reg_results_url": "/pages/vehicle-parts",
+            "search_label": "",
+            "search_placeholder": "Search for parts...",
+            "search_input_bg_color": "#fbe4e4",
+            "find_button_label": "Find Parts",
+            "search_note": "",
+            "max_width": 1100,
+            "padding_vertical": 14,
+            "heading_color": "#a50000",
+            "body_text_color": "#111111",
+            "note_text_color": "#666666",
+            "dropdown_bg_color": "#f1f1f1",
+            "accent_color": "#a50000",
+            "accent_hover_color": "#7a0000"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "vehicle_finder_product_block"
+      ],
+      "name": "Vehicle parts finder",
+      "settings": {}
+    },
     "main": {
       "type": "main-product",
       "blocks": {
@@ -19,7 +56,7 @@
         "repocean_google_reviews_repocean_reviews_badge_arjBFp": {
           "type": "shopify://apps/repocean-google-reviews/blocks/repocean-reviews-badge/019aa132-98b1-7055-b64e-581f915ade43",
           "settings": {
-            "show_rating_number": true,
+            "rating_number_mode": "auto",
             "click_behavior": "google",
             "bg": "#ffffff",
             "text": "#111827",
@@ -162,6 +199,7 @@
             "autoplay_speed": 5,
             "review_line_clamp": 5,
             "show_headline": true,
+            "rating_number_mode": "auto",
             "show_review_count": true,
             "show_google_logo": true,
             "show_review_time": true,
@@ -281,43 +319,6 @@
         "enable_hover_zoom": true
       }
     },
-    "vehicle_finder_product": {
-      "type": "_blocks",
-      "blocks": {
-        "vehicle_finder_product_block": {
-          "type": "vehicle_finder",
-          "settings": {
-            "heading": "Find More Parts For Your Vehicle",
-            "reg_tab_label": "Vehicle Reg",
-            "search_tab_label": "Search by Parts",
-            "reg_field_label": "Find vehicle by Reg:",
-            "reg_placeholder": "YY26 ABC",
-            "reg_button_label": "Find Parts",
-            "reg_note": "Enter your number plate to see parts matched to your vehicle's make, year, engine and fuel.",
-            "reg_results_url": "/pages/vehicle-parts",
-            "search_label": "",
-            "search_placeholder": "Search for parts...",
-            "search_input_bg_color": "#fbe4e4",
-            "find_button_label": "Find Parts",
-            "search_note": "",
-            "max_width": 1100,
-            "padding_vertical": 14,
-            "heading_color": "#a50000",
-            "body_text_color": "#111111",
-            "note_text_color": "#666666",
-            "dropdown_bg_color": "#f1f1f1",
-            "accent_color": "#a50000",
-            "accent_hover_color": "#7a0000"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "vehicle_finder_product_block"
-      ],
-      "name": "Vehicle parts finder",
-      "settings": {}
-    },
     "disclosures": {
       "type": "disclosures",
       "settings": {
@@ -370,8 +371,8 @@
     }
   },
   "order": [
-    "main",
     "vehicle_finder_product",
+    "main",
     "disclosures",
     "related-products",
     "1791282069c7b94f13"
