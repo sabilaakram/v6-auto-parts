@@ -12,15 +12,52 @@
     "banner": {
       "type": "main-collection-banner",
       "custom_css": [
-        ".collection-hero__inner.page-width{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}",
-        "@media screen and (min-width:750px){.collection-hero__inner.page-width{padding-left:80px!important;padding-right:80px!important}}",
-        "@media screen and (max-width:749px){.collection-hero__inner.page-width{padding-left:20px!important;padding-right:20px!important}}"
+        ".collection-hero__inner.page-width {width: 100% !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important;}",
+        "@media screen and (min-width: 750px) {.collection-hero__inner.page-width {padding-left: 80px !important; padding-right: 80px !important; }}",
+        "@media screen and (max-width: 749px) {.collection-hero__inner.page-width {padding-left: 20px !important; padding-right: 20px !important; }}"
       ],
       "settings": {
         "show_collection_description": true,
         "show_collection_image": false,
         "color_scheme": "scheme-1"
       }
+    },
+    "blocks_tTHMAR": {
+      "type": "_blocks",
+      "blocks": {
+        "vehicle_finder_6kBJad": {
+          "type": "vehicle_finder",
+          "settings": {
+            "heading": "",
+            "reg_tab_label": "Vehicle Reg",
+            "search_tab_label": "Search by Parts",
+            "reg_field_label": "Find vehicle by Reg:",
+            "reg_placeholder": "YY26 ABC",
+            "reg_button_label": "Find Parts",
+            "reg_note": "Enter your number plate to see parts matched to your vehicle's make, year, engine and fuel.",
+            "reg_results_url": "/pages/vehicle-parts",
+            "search_label": "",
+            "search_placeholder": "Search for parts...",
+            "search_input_bg_color": "#fbe4e4",
+            "find_button_label": "Find Parts",
+            "search_note": "",
+            "max_width": 1100,
+            "padding_vertical": 14,
+            "heading_color": "#a50000",
+            "body_text_color": "#111111",
+            "note_text_color": "#666666",
+            "dropdown_bg_color": "#f1f1f1",
+            "accent_color": "#a50000",
+            "accent_hover_color": "#7a0000"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "vehicle_finder_6kBJad"
+      ],
+      "name": "Vehicle parts finder",
+      "settings": {}
     },
     "product-grid": {
       "type": "main-collection-product-grid",
@@ -37,7 +74,9 @@
         "body_font_weight": "400",
         "text_color": "#111111",
         "enable_quick_view": true,
+        "category_menu": "",
         "show_latest_products": true,
+        "latest_products_collection": "",
         "latest_products_count": 4,
         "enable_filtering": true,
         "hidden_filter_labels": "Color, Rating",
@@ -49,6 +88,7 @@
   },
   "order": [
     "banner",
+    "blocks_tTHMAR",
     "product-grid"
   ]
 }
