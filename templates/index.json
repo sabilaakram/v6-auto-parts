@@ -28,7 +28,9 @@
             "box_align": "middle-left",
             "text_alignment": "left",
             "text_alignment_mobile": "left",
-            "color_scheme": "scheme-1"
+            "color_scheme": "scheme-1",
+            "sale_style": true,
+            "sale_badge": "Limited Time Offer"
           }
         },
         "slide_VEy6kM": {
@@ -165,7 +167,8 @@
             "height_desktop": 400,
             "height_mobile": 120,
             "image_radius": 0,
-            "image_radius_mobile": 0
+            "image_radius_mobile": 0,
+            "full_width_natural": true
           },
           "blocks": {}
         }

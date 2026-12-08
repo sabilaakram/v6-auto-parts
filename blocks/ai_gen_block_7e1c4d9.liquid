@@ -61,6 +61,28 @@
       }
     {% endif %}
   }
+
+  {% if block.settings.full_width_natural %}
+    /* Edge to edge on every screen; height follows the image so nothing is cropped or letterboxed */
+    .ai-image-banner__container-{{ai_gen_id}} {
+      width: 100%;
+      max-width: none;
+    }
+    .ai-image-banner__frame-{{ai_gen_id}} {
+      height: auto;
+      background: transparent;
+    }
+    .ai-image-banner__img-{{ai_gen_id}},
+    .ai-image-banner__img-mobile-{{ai_gen_id}} {
+      height: auto;
+      object-fit: fill;
+    }
+    @media screen and (max-width: 749px) {
+      .ai-image-banner__frame-{{ai_gen_id}} {
+        height: auto;
+      }
+    }
+  {% endif %}
 {% endstyle %}
 
 <div class="ai-image-banner-{{ai_gen_id}}">
@@ -68,7 +90,7 @@
     {% if block.settings.link != blank %}<a href="{{ block.settings.link }}">{% endif %}
     <div class="ai-image-banner__frame-{{ai_gen_id}}">
       {% if block.settings.image %}
-        {{ block.settings.image | image_url: width: 2000 | image_tag: class: ai_banner_image_class, alt: block.settings.image_alt, loading: 'lazy', widths: '600,900,1200,1600,2000' }}
+        {{ block.settings.image | image_url: width: 3840 | image_tag: class: ai_banner_image_class, alt: block.settings.image_alt, loading: 'lazy', sizes: '100vw', widths: '600,900,1200,1600,2000,2560,3200,3840' }}
       {% else %}
         {{ 'hero-apparel-1' | placeholder_svg_tag: ai_banner_image_class }}
       {% endif %}
@@ -188,6 +210,13 @@
         { "value": "contain", "label": "Contain" }
       ],
       "default": "cover"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_natural",
+      "label": "Full width, natural height",
+      "info": "Image spans the whole screen width at its own shape, with nothing cropped. Ignores max width, height and image fit.",
+      "default": false
     },
     {
       "type": "range",
