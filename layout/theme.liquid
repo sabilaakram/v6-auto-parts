@@ -446,7 +446,6 @@
     {%- endcomment -%}
     {%- liquid
       assign v6_sale_dates_text = '8 Dec – 21 Dec'
-      assign v6_sale_dates_label = 'Sale dates'
       assign v6_sale_dates_end = 20261221
       assign v6_today = 'now' | date: '%Y%m%d' | plus: 0
     -%}
@@ -457,9 +456,6 @@
         }
         .essential_countdown_annoucement_bar_wrapper div:has(> .essential_countdown_timer) {
           text-align: center;
-          border-left: 1px solid rgba(255, 255, 255, 0.35);
-          border-right: 1px solid rgba(255, 255, 255, 0.35);
-          padding: 0 28px;
         }
         .essential_countdown_annoucement_bar_wrapper div:has(> .essential_countdown_timer)::before {
           content: '{{ v6_sale_dates_text }}';
@@ -473,25 +469,9 @@
           color: #fff;
           white-space: nowrap;
         }
-        .essential_countdown_annoucement_bar_wrapper div:has(> .essential_countdown_timer)::after {
-          content: '{{ v6_sale_dates_label }}';
-          display: block;
-          margin-top: 3px;
-          font-family: var(--font-body-family);
-          font-size: 12px;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-          color: rgba(255, 255, 255, 0.85);
-        }
         @media screen and (max-width: 749px) {
-          .essential_countdown_annoucement_bar_wrapper div:has(> .essential_countdown_timer) {
-            padding: 0 14px;
-          }
           .essential_countdown_annoucement_bar_wrapper div:has(> .essential_countdown_timer)::before {
             font-size: 16px;
-          }
-          .essential_countdown_annoucement_bar_wrapper div:has(> .essential_countdown_timer)::after {
-            font-size: 10px;
           }
         }
       </style>
