@@ -489,6 +489,35 @@
       "disabled": true,
       "settings": {}
     },
+    "featured_collection_WLRYN8": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "quality-products-low-prices-v6-auto-parts",
+        "products_to_show": 8,
+        "title": "Featured collection",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "color_scheme": "",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "178834836307edac85": {
       "type": "_blocks",
       "blocks": {
@@ -1176,6 +1205,7 @@
     "1788344374aa9fe7c0",
     "manufacturer_logos",
     "1788343453c1cb3136",
+    "featured_collection_WLRYN8",
     "178834836307edac85",
     "featured_collection",
     "178841150563fdf61b",
