@@ -491,6 +491,10 @@
     },
     "featured_collection_WLRYN8": {
       "type": "featured-collection",
+      "custom_css": [
+        "#collection-template--30326013854079__featured_collection_WLRYN8 {padding-top: 40px !important; padding-bottom: 40px !important;}",
+        "@media screen and (max-width: 749px) {#collection-template--30326013854079__featured_collection_WLRYN8 {padding-top: 30px !important; padding-bottom: 30px !important; }}"
+      ],
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "collection": "quality-products-low-prices-v6-auto-parts",
