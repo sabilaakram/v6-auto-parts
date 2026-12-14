@@ -17,7 +17,7 @@
             | t: location_name: closest_location.location.name
           }}
         </p>
-        <p class="caption">{{ closest_location.pick_up_time }}</p>
+        <p class="caption">{{ closest_location.pick_up_time | replace: '1 hour', '10 minutes' }}</p>
         <button
           id="ShowPickupAvailabilityDrawer"
           class="pickup-availability-button link link--text underlined-link"
@@ -89,7 +89,7 @@
                 {{- 'icon-tick.svg' | inline_asset_content -}}
               </span>
               {{ 'products.product.pickup_availability.pick_up_available' | t }},
-              {{ availability.pick_up_time | downcase }}
+              {{ availability.pick_up_time | downcase | replace: '1 hour', '10 minutes' }}
             {%- endif -%}
           </p>
 
