@@ -263,7 +263,7 @@
   endif
 -%}
 
-<vehicle-finder-{{ ai_gen_id }} class="vf-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+<vehicle-finder-{{ ai_gen_id }} class="vf-{{ ai_gen_id }}" data-vehicle-finder {{ block.shopify_attributes }}>
   <div class="vf-inner-{{ ai_gen_id }}">
     {% if block.settings.heading != blank %}
       <div class="vf-heading-{{ ai_gen_id }}">{{ block.settings.heading }}</div>

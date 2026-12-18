@@ -1,0 +1,119 @@
+{% comment %}
+  Renders the "Fits" block near the top of the product page: Make, Model,
+  Years, Engine/Fuel and OE part number, read from product metafields
+  (custom.fits_make, custom.fits_model, custom.fits_years, custom.fits_engine,
+  custom.oe_part_number by default; keys configurable in the block).
+
+  Rows with no value are left out. When no fitment metafields are filled, the
+  block still shows the OE part number (if any) plus a "Check fitment by reg"
+  link that scrolls to the vehicle finder on the page. If the product has the
+  long compatibility table (custom.compatibility), a link jumps to it.
+
+  Accepts:
+  - block: {Object} the "ai_fitment" block from main-product.liquid
+  - product: {Object}
+
+  Usage:
+  {% render 'ai-fitment', block: block, product: product %}
+{% endcomment %}
+
+{% liquid
+  assign ai_gen_id = block.id | replace: '_', '' | downcase
+  assign ns = block.settings.metafield_namespace | default: 'custom' | strip
+
+  assign make = product.metafields[ns].fits_make.value
+  assign model = product.metafields[ns].fits_model.value
+  assign years = product.metafields[ns].fits_years.value
+  assign engine = product.metafields[ns].fits_engine.value
+  assign oe = product.metafields[ns].oe_part_number.value
+  assign has_compat = false
+  if product.metafields[ns].compatibility.value != blank
+    assign has_compat = true
+  endif
+
+  assign has_fit = false
+  if make != blank or model != blank or years != blank or engine != blank
+    assign has_fit = true
+  endif
+%}
+
+{% style %}
+  .ai-fits-{{ ai_gen_id }} {
+    border: 1px solid #e3e3e3;
+    border-left: 4px solid {{ block.settings.accent_color }};
+    border-radius: 6px;
+    background: #fafafa;
+    padding: 12px 14px;
+    margin: 12px 0 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #111;
+  }
+  .ai-fits-{{ ai_gen_id }} .ai-fits__title {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0 0 8px; font-weight: 700; font-size: 15px; color: {{ block.settings.accent_color }};
+  }
+  .ai-fits-{{ ai_gen_id }} .ai-fits__title svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .ai-fits-{{ ai_gen_id }} dl {
+    display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0;
+  }
+  .ai-fits-{{ ai_gen_id }} dt { color: #5c5c5c; margin: 0; }
+  .ai-fits-{{ ai_gen_id }} dd { margin: 0; font-weight: 600; word-break: break-word; }
+  .ai-fits-{{ ai_gen_id }} .ai-fits__links {
+    display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px;
+  }
+  .ai-fits-{{ ai_gen_id }} .ai-fits__links a {
+    color: {{ block.settings.accent_color }}; font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
+  }
+{% endstyle %}
+
+<div class="ai-fits-{{ ai_gen_id }} quick-add-hidden" {{ block.shopify_attributes }}>
+  <p class="ai-fits__title">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12l2-7h14l2 7M5 12h14v7a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    {{ block.settings.heading | escape }}
+  </p>
+
+  {%- if has_fit or oe != blank -%}
+    <dl>
+      {%- if make != blank -%}<dt>Make</dt><dd>{{ make | escape }}</dd>{%- endif -%}
+      {%- if model != blank -%}<dt>Model</dt><dd>{{ model | escape }}</dd>{%- endif -%}
+      {%- if years != blank -%}<dt>Years</dt><dd>{{ years | escape }}</dd>{%- endif -%}
+      {%- if engine != blank -%}<dt>Engine / Fuel</dt><dd>{{ engine | escape }}</dd>{%- endif -%}
+      {%- if oe != blank -%}<dt>OE part no.</dt><dd>{{ oe | escape }}</dd>{%- endif -%}
+    </dl>
+  {%- endif -%}
+
+  {%- unless has_fit -%}
+    <p style="margin:{% if oe != blank %}8px{% else %}0{% endif %} 0 0;">{{ block.settings.fallback_text | escape }}</p>
+  {%- endunless -%}
+
+  <div class="ai-fits__links">
+    <a href="#" data-fits-check-reg>{{ block.settings.check_reg_label | escape }}</a>
+    {%- if has_compat -%}
+      <a href="#" data-fits-compat>{{ block.settings.compat_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.currentScript && document.currentScript.previousElementSibling;
+    if (!root) return;
+    var reg = root.querySelector('[data-fits-check-reg]');
+    if (reg) reg.addEventListener('click', function (e) {
+      var finder = document.querySelector('[data-vehicle-finder]');
+      if (!finder) { reg.setAttribute('href', '/'); return; }
+      e.preventDefault();
+      finder.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var input = finder.querySelector('[data-vf-reg-input]');
+      if (input) setTimeout(function () { input.focus({ preventScroll: true }); }, 400);
+    });
+    var compat = root.querySelector('[data-fits-compat]');
+    if (compat) compat.addEventListener('click', function (e) {
+      var table = document.querySelector('[class*="ai-compat"]');
+      if (!table) return;
+      e.preventDefault();
+      table.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  })();
+</script>

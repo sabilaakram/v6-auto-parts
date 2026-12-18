@@ -2,7 +2,18 @@
   @prompt
     generate a simple top bar, containing text and a button and must be responsive, and all the things like colors, font families, and font sizes will be handled from the forntend, all the things like the font weight, and font size on the desktop and mobile screen will be handled from the frontend
 {% enddoc %}
-{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+{% liquid
+  assign ai_gen_id = block.id | replace: '_', '' | downcase
+  assign top_bar_visible = true
+  assign top_bar_end = block.settings.hide_after | strip
+  if top_bar_end != blank
+    assign top_bar_today = 'now' | date: '%Y-%m-%d'
+    if top_bar_today > top_bar_end
+      assign top_bar_visible = false
+    endif
+  endif
+%}
+{% if top_bar_visible %}
 {% style %}
   .ai-top-bar-{{ ai_gen_id }} { display:block; width:{{ block.settings.desktop_width_percent }}%; max-width:100%; box-sizing:border-box; background:{{ block.settings.background_color }}; color:{{ block.settings.text_color }}; font-family:{{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }}; padding:{{ block.settings.vertical_padding }}px 20px; }
   .ai-top-bar__inner-{{ ai_gen_id }} { width:100%; display:flex; align-items:center; justify-content:center; gap:18px; text-align:center; }
@@ -26,6 +37,7 @@
     {% endif %}
   </div>
 </div>
+{% endif %}
 {% schema %}
 {
   "name": "Responsive top bar",
@@ -33,6 +45,7 @@
     {"type":"text","id":"message","label":"Text","default":"Find the right parts for your vehicle"},
     {"type":"text","id":"button_label","label":"Button label","default":"Shop now"},
     {"type":"url","id":"button_link","label":"Button link"},
+    {"type":"text","id":"hide_after","label":"Hide after date (YYYY-MM-DD)","info":"The bar disappears automatically after this date (store time zone). Leave blank to always show."},
     {"type":"header","content":"Appearance"},
     {"type":"range","id":"desktop_width_percent","label":"Desktop width","min":50,"max":100,"step":5,"unit":"%","default":100},
     {"type":"font_picker","id":"body_font","label":"Font family","default":"assistant_n4"},

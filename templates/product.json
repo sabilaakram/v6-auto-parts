@@ -79,11 +79,11 @@
         "quick_facts": {
           "type": "ai_quick_facts",
           "settings": {
-            "box_1_enabled": true,
+            "box_1_enabled": false,
             "box_1_label": "SKU",
             "box_1_use_sku": true,
             "box_1_metafield_key": "",
-            "box_2_enabled": true,
+            "box_2_enabled": false,
             "box_2_label": "Brand",
             "box_2_use_vendor": true,
             "box_2_metafield_key": "",
@@ -93,6 +93,17 @@
             "box_4_enabled": true,
             "box_4_label": "Part Number",
             "box_4_metafield_key": ""
+          }
+        },
+        "fitment": {
+          "type": "ai_fitment",
+          "settings": {
+            "heading": "Fits",
+            "metafield_namespace": "custom",
+            "fallback_text": "Not sure it fits? Enter your reg to check before you buy.",
+            "check_reg_label": "Check fitment by reg",
+            "compat_label": "See full vehicle list",
+            "accent_color": "#a50000"
           }
         },
         "sold_progress": {
@@ -118,7 +129,9 @@
         "delivery_note": {
           "type": "ai_delivery_note",
           "settings": {
-            "text": "Free delivery on all orders",
+            "text": "UK delivery £3.99 · Dispatched from our Preston warehouse",
+            "returns_text": "Easy returns – read our returns policy",
+            "returns_link": "/policies/refund-policy",
             "text_color": "#5c5c5c"
           }
         },
@@ -278,6 +291,7 @@
       "block_order": [
         "title",
         "repocean_google_reviews_repocean_reviews_badge_arjBFp",
+        "fitment",
         "quick_facts",
         "sold_progress",
         "variant_picker",

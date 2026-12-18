@@ -325,20 +325,10 @@
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                     </div>
                   {%- endif -%}
-                  {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
-                    <div class="product__tax caption rte">
-                      {%- if cart.duties_included and cart.taxes_included -%}
-                        {{ 'products.product.duties_and_taxes_included' | t }}
-                      {%- elsif cart.taxes_included -%}
-                        {{ 'products.product.taxes_included' | t }}
-                      {%- elsif cart.duties_included -%}
-                        {{ 'products.product.duties_included' | t }}
-                      {%- endif -%}
-                      {%- if shop.shipping_policy.body != blank -%}
-                        {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
-                      {%- endif -%}
-                    </div>
-                  {%- endif -%}
+                  {%- comment -%}
+                    "Taxes included. Shipping calculated at checkout." line removed on request (2026-12-18).
+                    The delivery note block below the price now states the UK delivery cost instead.
+                  {%- endcomment -%}
                   <div {{ block.shopify_attributes }}>
                     {%- assign product_form_installment_id = 'product-form-installment-' | append: section.id -%}
                     {%- form 'product', product, id: product_form_installment_id, class: 'installment caption-large' -%}
@@ -413,6 +403,8 @@
                   {% render 'ai-compatibility-table', block: block %}
                 {%- when 'ai_section_heading' -%}
                   {% render 'ai-section-heading', block: block %}
+                {%- when 'ai_fitment' -%}
+                  {% render 'ai-fitment', block: block, product: product %}
                 {%- when 'ai_quick_facts' -%}
                   {% render 'ai-quick-facts', block: block %}
                 {%- when 'ai_sold_progress' -%}
@@ -3188,6 +3180,19 @@
       ]
     },
     {
+      "type": "ai_fitment",
+      "name": "Fits (vehicle fitment)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Fits" },
+        { "type": "text", "id": "metafield_namespace", "label": "Metafield namespace", "default": "custom", "info": "Reads fits_make, fits_model, fits_years, fits_engine, oe_part_number and compatibility in this namespace." },
+        { "type": "text", "id": "fallback_text", "label": "Text when no fitment data", "default": "Not sure it fits? Enter your reg to check before you buy." },
+        { "type": "text", "id": "check_reg_label", "label": "Check-by-reg link label", "default": "Check fitment by reg" },
+        { "type": "text", "id": "compat_label", "label": "Compatibility list link label", "default": "See full vehicle list" },
+        { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#a50000" }
+      ]
+    },
+    {
       "type": "ai_delivery_note",
       "name": "Delivery note",
       "settings": [
@@ -3196,6 +3201,17 @@
           "id": "text",
           "label": "Text",
           "default": "Free delivery from $100"
+        },
+        {
+          "type": "text",
+          "id": "returns_text",
+          "label": "Returns line",
+          "default": "Easy returns – read our returns policy"
+        },
+        {
+          "type": "url",
+          "id": "returns_link",
+          "label": "Returns link"
         },
         {
           "type": "color",

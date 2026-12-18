@@ -33,4 +33,11 @@
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 7h11v9H3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 10h4l3 3v3h-7z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="18" r="1.6" stroke="currentColor" stroke-width="1.4"/><circle cx="17.5" cy="18" r="1.6" stroke="currentColor" stroke-width="1.4"/></svg>
     {{ block.settings.text }}
   </p>
+  {%- if block.settings.returns_text != blank -%}
+    {%- assign returns_url = block.settings.returns_link | default: shop.refund_policy.url | default: '/policies/refund-policy' -%}
+    <p class="ai-delivery-note-{{ ai_gen_id }} quick-add-hidden" style="margin-top:-4px;">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 5 4 9l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a href="{{ returns_url }}" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">{{ block.settings.returns_text | escape }}</a>
+    </p>
+  {%- endif -%}
 {% endif %}

@@ -66,7 +66,7 @@
         "columns_desktop": 3,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",
-        "show_vendor": true,
+        "show_vendor": false,
         "show_rating": true,
         "default_grid_view": "grid-3",
         "body_font": "inter_n4",
